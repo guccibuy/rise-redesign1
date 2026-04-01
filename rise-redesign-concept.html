@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RISE — Homepage Redesign Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C4953A;
+    --gold-light: #D4AA55;
+    --bg: #0A0A08;
+    --bg2: #0E0D0B;
+    --bg3: #141410;
+    --bg4: #1A1916;
+    --cream: #F5F0E8;
+    --cream60: rgba(245,240,232,0.6);
+    --cream40: rgba(245,240,232,0.4);
+    --cream20: rgba(245,240,232,0.2);
+    --cream10: rgba(245,240,232,0.1);
+    --cream06: rgba(245,240,232,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--cream10);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 48px;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 10px;
+    color: var(--cream);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream40);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .nav-icons svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--cream40);
+    cursor: pointer;
+    transition: stroke 0.2s;
+  }
+
+  .nav-icons svg:hover { stroke: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 48px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 70% 50%, rgba(196,149,58,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(196,149,58,0.06) 0%, transparent 50%),
+                var(--bg);
+  }
+
+  .hero-content { max-width: 620px; animation: fadeUp 1s ease both; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 0.5px solid rgba(196,149,58,0.35);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 8vw, 88px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 12px;
+    color: var(--cream40);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream60);
+    border: 0.5px solid rgba(245,240,232,0.25);
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 0.5px solid var(--cream10);
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream40);
+    margin-top: 6px;
+  }
+
+  /* Hero decorative lines */
+  .hero-deco {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0.15;
+  }
+
+  .hero-deco span {
+    display: block;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--gold);
+    padding: 12px 0;
+    overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 56px;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  .ticker-item {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--bg);
+    flex-shrink: 0;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── CATEGORIES ── */
+  .categories {
+    padding: 80px 48px;
+    background: var(--bg2);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cream40);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 40px;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .cat-card {
+    background: var(--bg4);
+    border: 0.5px solid var(--cream06);
+    border-radius: 4px;
+    padding: 28px 20px;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.2s;
+    text-decoration: none;
+  }
+
+  .cat-card:hover {
+    border-color: rgba(196,149,58,0.45);
+    transform: translateY(-3px);
+  }
+
+  .cat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .cat-name {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .cat-sub {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--cream40);
+  }
+
+  .cat-arrow {
+    display: block;
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--gold);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .cat-card:hover .cat-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ── FEATURED ── */
+  .featured {
+    padding: 80px 48px;
+    background: var(--bg);
+  }
+
+  .sec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+  }
+
+  .sec-link {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .sec-link:hover { opacity: 0.7; }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .product-card {
+    background: var(--bg3);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 0.5px solid var(--cream06);
+    cursor: pointer;
+    transition: transform 0.25s;
+  }
+
+  .product-card:hover { transform: translateY(-4px); }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--bg4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to top, var(--bg3), transparent);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    z-index: 1;
+  }
+
+  .product-info {
+    padding: 14px 16px 18px;
+  }
+
+  .product-cat {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream40);
+    margin-bottom: 5px;
+  }
+
+  .product-name {
+    font-size: 13px;
+    color: var(--cream);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--gold);
+  }
+
+  /* ── LOYALTY BANNER ── */
+  .loyalty {
+    margin: 0 48px 80px;
+    background: var(--bg4);
+    border: 0.5px solid rgba(196,149,58,0.25);
+    border-radius: 6px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .loyalty::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(196,149,58,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .loyalty-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .loyalty-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .loyalty-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--cream40);
+  }
+
+  /* ── SOCIAL PROOF ── */
+  .reviews {
+    padding: 0 48px 80px;
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .review-card {
+    background: var(--bg3);
+    border: 0.5px solid var(--cream06);
+    border-radius: 4px;
+    padding: 24px;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .review-text {
+    font-size: 13px;
+    color: var(--cream60);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .reviewer {
+    font-size: 11px;
+    color: var(--cream40);
+    letter-spacing: 1px;
+  }
+
+  /* ── PAWS ── */
+  .paws {
+    margin: 0 48px 80px;
+    background: linear-gradient(135deg, #1A1510, #0E0D0B);
+    border: 0.5px solid var(--cream10);
+    border-radius: 6px;
+    padding: 48px;
+    text-align: center;
+  }
+
+  .paws-icon { font-size: 40px; margin-bottom: 16px; }
+
+  .paws-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 300;
+    margin-bottom: 10px;
+  }
+
+  .paws-sub {
+    font-size: 13px;
+    color: var(--cream40);
+    max-width: 400px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg2);
+    border-top: 0.5px solid var(--cream10);
+    padding: 60px 48px 32px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand-col .logo {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+
+  .footer-desc {
+    font-size: 12px;
+    color: var(--cream40);
+    line-height: 1.8;
+    max-width: 240px;
+    margin-bottom: 20px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 14px;
+  }
+
+  .social-links a {
+    width: 34px;
+    height: 34px;
+    border: 0.5px solid var(--cream20);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--cream40);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .social-links a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--cream40);
+    margin-bottom: 18px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col ul a {
+    font-size: 12px;
+    color: var(--cream60);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 0.5px solid var(--cream10);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--cream40);
+  }
+
+  .designed-by {
+    font-size: 10px;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 1px;
+  }
+
+  .designed-by span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 60px 20px; min-height: 80vh; }
+    .hero-deco { display: none; }
+    .categories, .featured, .reviews, footer { padding-left: 20px; padding-right: 20px; }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .loyalty { margin: 0 20px 60px; grid-template-columns: 1fr; }
+    .paws { margin: 0 20px 60px; }
+    .review-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">RISE</a>
+  <ul class="nav-links">
+    <li><a href="#">Men</a></li>
+    <li><a href="#">Women</a></li>
+    <li><a href="#">Kids</a></li>
+    <li><a href="#">Accessories</a></li>
+    <li><a href="#">Essentials</a></li>
+  </ul>
+  <div class="nav-icons">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">New Season — 2025 Collection</div>
+    <h1 class="hero-title">Dress with<br><em>intention.</em></h1>
+    <p class="hero-sub">Where Dhaka meets global streetwear</p>
+    <div class="hero-cta">
+      <button class="btn-primary">Shop Collection</button>
+      <button class="btn-ghost">Explore Lookbook</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">8K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Store Locations</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-deco">
+    <span style="width:120px"></span>
+    <span style="width:80px"></span>
+    <span style="width:140px"></span>
+    <span style="width:60px"></span>
+    <span style="width:100px"></span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">New Arrivals</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">Free Shipping Above 10,000 BDT</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">Loyalty Club Card</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">Streetwear Pioneers of Bangladesh</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">RISE with PAWS</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">New Arrivals</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">Free Shipping Above 10,000 BDT</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">Loyalty Club Card</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">Streetwear Pioneers of Bangladesh</span>
+    <span class="ticker-item">★</span>
+    <span class="ticker-item">RISE with PAWS</span>
+    <span class="ticker-item">★</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <p class="section-label">Shop by Category</p>
+  <h2 class="section-title">Find Your Style</h2>
+  <div class="cat-grid">
+    <a href="https://rise-brand.com/collections/men" class="cat-card" target="_blank">
+      <span class="cat-num">01</span>
+      <div class="cat-name">Men</div>
+      <div class="cat-sub">Tops · Bottoms · Winter</div>
+      <span class="cat-arrow">→</span>
+    </a>
+    <a href="https://rise-brand.com/collections/women" class="cat-card" target="_blank">
+      <span class="cat-num">02</span>
+      <div class="cat-name">Women</div>
+      <div class="cat-sub">Tops · Bottoms · Kurtis</div>
+      <span class="cat-arrow">→</span>
+    </a>
+    <a href="https://rise-brand.com/collections/kids" class="cat-card" target="_blank">
+      <span class="cat-num">03</span>
+      <div class="cat-name">Kids</div>
+      <div class="cat-sub">Boys · Girls · Sets</div>
+      <span class="cat-arrow">→</span>
+    </a>
+    <a href="https://rise-brand.com/collections/accessories" class="cat-card" target="_blank">
+      <span class="cat-num">04</span>
+      <div class="cat-name">Accessories</div>
+      <div class="cat-sub">Bags · Shoes · Essentials</div>
+      <span class="cat-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured">
+  <div class="sec-header">
+    <div>
+      <p class="section-label">Handpicked</p>
+      <h2 class="section-title">Featured Picks</h2>
+    </div>
+    <a href="https://rise-brand.com" class="sec-link" target="_blank">View All →</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">
+        <span class="product-badge">New</span>
+        👕
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Men · Tops</div>
+        <div class="product-name">Oversized Street Tee</div>
+        <div class="product-price">৳1,290</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <span class="product-badge">Hot</span>
+        👖
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Men · Bottoms</div>
+        <div class="product-name">Slim Chino Pant</div>
+        <div class="product-price">৳1,890</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        👗
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Women · Tops</div>
+        <div class="product-name">Ethnic Casual Top</div>
+        <div class="product-price">৳1,490</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">
+        <span class="product-badge">New</span>
+        🧥
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Men · Winter</div>
+        <div class="product-name">Summer Sweater</div>
+        <div class="product-price">৳2,190</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOYALTY -->
+<div class="loyalty">
+  <div>
+    <div class="loyalty-eyebrow">Exclusive Membership</div>
+    <div class="loyalty-title">Shop 8,000 BDT &<br>unlock your Loyalty Card</div>
+    <div class="loyalty-sub">Exclusive offers, early access & member-only deals</div>
+  </div>
+  <button class="btn-primary">Get Your Card</button>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <p class="section-label">What People Say</p>
+  <h2 class="section-title">Customer Stories</h2>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Finally a Bangladeshi brand that actually understands streetwear. The quality is on par with international brands."</p>
+      <div class="reviewer">— Rakib H., Dhaka</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Ordered the ethnic tops for Eid and they were perfect. Fast delivery and the packaging felt premium."</p>
+      <div class="reviewer">— Nusrat J., Chittagong</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Got my Loyalty Card last month. The member discounts are genuinely good. RISE is my go-to now."</p>
+      <div class="reviewer">— Tanvir A., Sylhet</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAWS -->
+<div class="paws">
+  <div class="paws-icon">🐾</div>
+  <h2 class="paws-title">RISE with PAWS</h2>
+  <p class="paws-sub">Fashion with purpose. A portion of every sale supports animal welfare initiatives across Bangladesh.</p>
+  <a href="https://rise-brand.com/pages/rise-with-paws" target="_blank"><button class="btn-ghost">Learn More</button></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand-col">
+      <a href="#" class="logo">RISE</a>
+      <p class="footer-desc">A modern lifestyle clothing brand pioneering streetwear in Bangladesh. Blending local culture with global trends.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/risebrandclothing/" target="_blank">f</a>
+        <a href="https://www.instagram.com/rise.brand/" target="_blank">ig</a>
+        <a href="https://www.tiktok.com/@rise.brand" target="_blank">tt</a>
+        <a href="https://www.youtube.com/@risebrand" target="_blank">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="https://rise-brand.com/collections/men" target="_blank">Men</a></li>
+        <li><a href="https://rise-brand.com/collections/women" target="_blank">Women</a></li>
+        <li><a href="https://rise-brand.com/collections/kids" target="_blank">Kids</a></li>
+        <li><a href="https://rise-brand.com/collections/accessories" target="_blank">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="https://rise-brand.com/pages/return-and-exchange-policy" target="_blank">Returns</a></li>
+        <li><a href="https://rise-brand.com/pages/store-locator" target="_blank">Store Locator</a></li>
+        <li><a href="https://rise-brand.com/pages/loyalty-club-card" target="_blank">Loyalty Card</a></li>
+        <li><a href="https://rise-brand.com/pages/about-rise" target="_blank">About RISE</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+8801708156699">+880 1708 156699</a></li>
+        <li><a href="mailto:online@rise-brand.com">online@rise-brand.com</a></li>
+        <li><a href="#">10AM – 6PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 RISE Brand. All Rights Reserved.</span>
+    <span class="designed-by">Redesign concept by <span>Fashion Core Studio</span></span>
+  </div>
+</footer>
+
+</body>
+</html>
